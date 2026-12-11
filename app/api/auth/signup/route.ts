@@ -10,7 +10,7 @@ export async function POST(req: NextRequest) {
       typeof name != "string" ||
       !name.trim() ||
       typeof idToken != "string" ||
-      !idToken
+      !idToken.trim()
     ) {
       return NextResponse.json(
         { message: "Valid name and ID token are required" },
@@ -62,16 +62,9 @@ export async function POST(req: NextRequest) {
   } catch (error) {
     console.log("Signup API error:", error);
 
-    if (
-      typeof error === "object" &&
-      error != null &&
-      "code" in error &&
-      error.code === 11000
-    ) {
-      return NextResponse.json(
-        { message: "User already exists" },
-        { status: 409 },
-      );
+    if(typeof error === "object" && error != null && "code" in error && error.code === 11000){
+        return NextResponse.json({ message: "User already exists" },
+        { status: 409 })
     }
 
     return NextResponse.json(

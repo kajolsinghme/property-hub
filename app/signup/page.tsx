@@ -1,8 +1,10 @@
 "use client";
 
 import { auth } from "@/lib/firebase";
+import axios from "axios";
 import { createUserWithEmailAndPassword } from "firebase/auth";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 const Signup = () => {
@@ -15,35 +17,53 @@ const Signup = () => {
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
 
+  const router = useRouter();
+
   const handleFormData: React.ChangeEventHandler<HTMLInputElement> = (e) => {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
-    console.log(formData);
   };
 
-  const handleSubmit: React.SubmitEventHandler<HTMLFormElement> = async(e) => {
+  const handleSubmit: React.SubmitEventHandler<HTMLFormElement> = async (e) => {
     e.preventDefault();
 
     const passwordMatch = formData.password === formData.confirmPassword;
     if (!passwordMatch) {
-      setError("Password don't match");
+      setError("Passwords don't match");
       return;
     }
 
-    setError(null)
+    setError(null);
 
-    try{
-      setLoading(true)
-      const userCredential = await createUserWithEmailAndPassword(auth, formData.email, formData.password)
-      const user = userCredential.user
-      console.log("user details", user);
+    try {
+      setLoading(true);
+      const userCredential = await createUserWithEmailAndPassword(
+        auth,
+        formData.email,
+        formData.password,
+      );
+      const user = userCredential.user;
+      const idToken = await user.getIdToken();
 
-      
-    }
-    catch(error){
-      setError(error instanceof Error ? error.message : "An unexpected error occurred")
-    }
-    finally{
-      setLoading(false)
+      const response = await axios.post("/api/auth/signup", {
+        name: formData.name,
+        idToken,
+      });
+
+      if (response.status === 201) {
+        router.push("/");
+      }
+    } catch (error) {
+      if (axios.isAxiosError(error)) {
+        setError(error.response?.data?.message || "Something went wrong");
+      } else {
+        setError(
+          error instanceof Error
+            ? error.message
+            : "An unexpected error occurred",
+        );
+      }
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -69,7 +89,7 @@ const Signup = () => {
               placeholder="Enter your full name"
               required
             />
-            
+
             <input
               type="email"
               name="email"
@@ -103,7 +123,7 @@ const Signup = () => {
               disabled={loading}
               className="w-full h-10 bg-purple-600 mt-4 text-white rounded-lg hover:bg-purple-700 transition-colors duration-200 cursor-pointer"
             >
-               {loading ? "Submitting..." : "Create Account"}
+              {loading ? "Submitting..." : "Create Account"}
             </button>
             <p className="text-center">
               Already have an account?{" "}
