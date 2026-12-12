@@ -1,10 +1,26 @@
 "use client";
 
+import { auth } from "@/lib/firebase";
+import { onAuthStateChanged, type User } from "firebase/auth";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+
 
 const Navbar = () => {
-  const [user, setUser] = useState(null);
+  const [user, setUser] = useState<User | null>(null);
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, currentUser => {
+        setUser(currentUser)
+        setLoading(false)
+        console.log("auth state changed", currentUser);
+    })
+
+    return () => {
+        unsubscribe()
+    }
+  }, [])
 
   return (
     <nav className="w-full bg-white border-b border-gray-200 md:px-12 py-2 ">
@@ -31,7 +47,7 @@ const Navbar = () => {
           </Link>
         </div>
         <div className="flex items-center gap-3">
-          {user ? (
+          {loading ? (<span>Loading...</span>) : user ? (
             <button className="px-4 py-2 rounded-lg bg-purple-100 text-purple-700 font-medium">
               Profile
             </button>
