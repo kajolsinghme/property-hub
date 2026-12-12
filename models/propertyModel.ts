@@ -55,6 +55,8 @@ const propertySchema = new mongoose.Schema<PropertySchema>(
   { timestamps: true },
 );
 
-const Property = mongoose.model<PropertySchema>("Property", propertySchema);
+const Property =
+  (mongoose.models.property as mongoose.Model<PropertySchema>) ||
+  mongoose.model<PropertySchema>("Property", propertySchema);
 
 export default Property;
