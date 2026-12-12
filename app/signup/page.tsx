@@ -72,20 +72,26 @@ const Signup = () => {
       {loading ? (
         <h1>Laoding... </h1>
       ) : (
-        <div className="w-screen h-screen flex justify-center items-center px-4">
+        <div className="min-h-screen flex justify-center items-center px-4 py-8 bg-purple-50">
           <form
             onSubmit={handleSubmit}
-            className="flex flex-col gap-4 px-8 py-10 w-full max-w-md rounded-lg shadow-sm bg-gray-100 "
+            className="flex flex-col gap-5 px-8 py-10 w-full max-w-md rounded-2xl shadow-lg bg-white border border-purple-100"
           >
-            <h1 className="text-center font-bold text-2xl mb-4">
-              Welcome to Property Loop
-            </h1>
+            <div className="text-center mb-2">
+              <h1 className="font-bold text-3xl text-gray-900 mb-2">
+                Welcome to Property Hub
+              </h1>
+              <p className="text-sm text-gray-500">
+                Create an account to get started.
+              </p>
+            </div>
+
             <input
               type="text"
               name="name"
               value={formData.name}
               onChange={handleFormData}
-              className="w-full h-12 px-4 bg-white rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-500"
+              className="w-full h-12 px-4 bg-white rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition"
               placeholder="Enter your full name"
               required
             />
@@ -95,40 +101,48 @@ const Signup = () => {
               name="email"
               value={formData.email}
               onChange={handleFormData}
-              className="w-full h-12 px-4 bg-white rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-500"
-              placeholder="Enter your email"
+              className="w-full h-12 px-4 bg-white rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition"
+              placeholder="Enter your email address"
               required
             />
+
             <input
               type="password"
               name="password"
               value={formData.password}
               onChange={handleFormData}
-              className="w-full h-12 px-4 bg-white rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-500"
+              className="w-full h-12 px-4 bg-white rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition"
               placeholder="Enter your password"
               required
             />
+
             <input
               type="password"
               name="confirmPassword"
               value={formData.confirmPassword}
               onChange={handleFormData}
-              className="w-full h-12 px-4 bg-white rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-500"
+              className="w-full h-12 px-4 bg-white rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition"
               placeholder="Confirm your password"
               required
             />
-            <p className="text-sm text-red-600">{error}</p>
+
+            {error && <p className="text-sm text-red-500">{error}</p>}
+
             <button
               type="submit"
               disabled={loading}
-              className="w-full h-10 bg-purple-600 mt-4 text-white rounded-lg hover:bg-purple-700 transition-colors duration-200 cursor-pointer"
+              className="w-full h-12 bg-purple-600 text-white font-medium rounded-lg hover:bg-purple-700 transition-colors duration-200 cursor-pointer"
             >
-              {loading ? "Submitting..." : "Create Account"}
+              {loading ? "Creating account..." : "Create Account"}
             </button>
-            <p className="text-center">
+
+            <p className="text-center text-sm text-gray-600">
               Already have an account?{" "}
-              <Link href="/login" className="text-purple-600">
-                Login{" "}
+              <Link
+                href="/login"
+                className="text-purple-600 font-semibold hover:text-purple-700"
+              >
+                Sign in
               </Link>
             </p>
           </form>
