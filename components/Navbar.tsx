@@ -1,28 +1,15 @@
 "use client";
 
-import { auth } from "@/lib/firebase";
-import { onAuthStateChanged, type User, signOut } from "firebase/auth";
+import {signOut } from "firebase/auth";
+import  useAuth  from "@/context/AuthContext";
 import Link from "next/link";
-import { useEffect, useState } from "react";
 
 const Navbar = () => {
-  const [user, setUser] = useState<User | null>(null);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
-      setUser(currentUser);
-      setLoading(false);
-     });
-
-    return () => {
-      unsubscribe();
-    };
-  }, []);
+  const {user, loading} = useAuth()
 
   const handleLogout = async() => {
     try{
-        await signOut(auth)
+        await signOut(useAuthauth)
     }
     catch(error){
         console.error(error instanceof Error ? error.message : "Error signing out:");

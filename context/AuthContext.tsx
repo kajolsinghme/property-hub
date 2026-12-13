@@ -1,6 +1,12 @@
 "use client";
 
-import { createContext, useEffect, useState, type ReactNode } from "react";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+  type ReactNode,
+} from "react";
 import { onAuthStateChanged, type User } from "firebase/auth";
 import { auth } from "@/lib/firebase";
 
@@ -26,9 +32,20 @@ const AuthProvider = ({ children }: { children: ReactNode }) => {
     };
   }, []);
   return (
-    <AuthContext.Provider value={{user, loading}} >
+    <AuthContext.Provider value={{ user, loading }}>
       {children}
     </AuthContext.Provider>
   );
 };
+
+export const useAuth = () => {
+  const context = useContext(AuthContext);
+
+  if (!context) {
+    throw new Error("useAuth must be used within AuthProvider");
+  }
+
+  return context;
+};
+
 export default AuthProvider;
