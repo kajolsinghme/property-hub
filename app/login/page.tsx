@@ -3,6 +3,7 @@
 import { auth } from "@/lib/firebase";
 import { signInWithEmailAndPassword } from "firebase/auth";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 const Login = () => {
@@ -10,12 +11,15 @@ const Login = () => {
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
 
+  const router = useRouter();
+
   const handleFormData: React.ChangeEventHandler<HTMLInputElement> = (e) => {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
   const handleSubmit: React.SubmitEventHandler<HTMLFormElement> = async (e) => {
     e.preventDefault();
+    setError(null);
 
     try {
       setLoading(true);
@@ -26,11 +30,13 @@ const Login = () => {
       );
       const user = userCredential.user;
       console.log("Signed in successfully:", user);
+      router.push("/");
     } catch (error) {
       setError(
         error instanceof Error ? error.message : "An unexpected error occurred",
       );
     } finally {
+      setFormData({ email: "", password: "" });
       setLoading(false);
     }
   };
