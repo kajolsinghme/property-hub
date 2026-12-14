@@ -1,15 +1,16 @@
 "use client";
 
 import {signOut } from "firebase/auth";
-import  useAuth  from "@/context/AuthContext";
+import  {useAuth}  from "@/context/AuthContext";
 import Link from "next/link";
+import { auth } from "@/lib/firebase";
 
 const Navbar = () => {
   const {user, loading} = useAuth()
 
   const handleLogout = async() => {
     try{
-        await signOut(useAuthauth)
+        await signOut(auth)
     }
     catch(error){
         console.error(error instanceof Error ? error.message : "Error signing out:");
