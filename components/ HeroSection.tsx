@@ -4,7 +4,7 @@ const HeroSection = () => {
   return (
     <section className="relative overflow-hidden">
       <Image
-        src="/hero_banner.jpg"
+        src="/hero_banner_image.jpg"
         width={1651}
         height={860}
         alt="Hero Section Banner Image"
@@ -20,7 +20,7 @@ const HeroSection = () => {
             Dream Home
           </h1>
 
-          <p className="mt-5 text-lg text-white/90">
+          <p className="mt-5 text-lg font-semibold text-white/95">
             Discover the best properties to buy or rent in your favourite
             locations.
           </p>
@@ -31,11 +31,6 @@ const HeroSection = () => {
               placeholder="Enter city, location or property..."
               className="min-w-0 flex-1 px-4 py-3 text-gray-800 outline-none"
             />
-
-            <select className="rounded-lg bg-gray-100 px-4 py-3 text-gray-800 outline-none">
-              <option>Buy</option>
-              <option>Rent</option>
-            </select>
 
             <button className="rounded-lg bg-purple-600 px-7 py-3 font-semibold text-white transition hover:bg-purple-700">
               Search
