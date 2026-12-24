@@ -53,7 +53,16 @@ export const mockProperties = [
   },
 ];
 
-const  FeaturedProperties = () => {
+type Filters = {
+  listingType: string;
+  priceRange: string;
+  bedrooms: string;
+  propertyType: string;
+};
+
+const  FeaturedProperties = ({filter}: Filters) => {
+
+  
   return (
     <>
       <section className="max-auto max-w-7xl px-6 pt-16">

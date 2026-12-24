@@ -22,6 +22,7 @@ const PropertyCard = ({ property }: { property: Property }) => {
           src={property.image}
           alt={property.title}
           fill
+           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
           className="object-cover transition duration-300 hover:scale-105"
         />
       </div>
