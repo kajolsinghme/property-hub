@@ -1,7 +1,6 @@
 import Link from "next/link";
 import PropertyCard from "./PropertyCard";
 
-
 export const mockProperties = [
   {
     id: "1",
@@ -60,12 +59,22 @@ type Filters = {
   propertyType: string;
 };
 
-const  FeaturedProperties = ({filter}: Filters) => {
+const FeaturedProperties = ({ filter }: { filter: Filters }) => {
+  const filteredProperties = mockProperties.filter((property) => {
+    return (
+      (!filter.listingType || property.listingType === filter.listingType) &&
+      (!filter.propertyType || property.propertyType === filter.propertyType) &&
+      (!filter.bedrooms ||
+        (Number(filter.bedrooms) <= 3
+          ? Number(property.bedrooms) === Number(filter.bedrooms)
+          : Number(property.bedrooms) >= Number(filter.bedrooms)))
+    ) &&
+    (!filter.priceRange || (filter.priceRange.includes("-") ? property.price >= Number(filter.priceRange.split("-")[0]) && property.price <= Number(filter.priceRange.split("-")[1]) : property.price > Number(filter.priceRange.slice(0,-1))))
+  });
 
-  
   return (
     <>
-      <section className="max-auto max-w-7xl px-6 pt-16">
+      <section className="max-w-7xl px-6 pt-16">
         <div className="mb-8 flex items-center justify-between">
           <div>
             <h2 className="text-3xl font-bold text-gray-900">
@@ -81,9 +90,10 @@ const  FeaturedProperties = ({filter}: Filters) => {
       </section>
 
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 px-6">
-        {mockProperties && mockProperties.map((property) => (
-          <PropertyCard key={property.id} property = {property}/>
-        ))}       
+        {filteredProperties &&
+          filteredProperties.map((property) => (
+            <PropertyCard key={property.id} property={property} />
+          ))}
       </div>
     </>
   );
