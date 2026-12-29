@@ -60,6 +60,8 @@ type Filters = {
 };
 
 const FeaturedProperties = ({ filter }: { filter: Filters }) => {
+
+
   const filteredProperties = mockProperties.filter((property) => {
     return (
       (!filter.listingType || property.listingType === filter.listingType) &&
@@ -67,9 +69,13 @@ const FeaturedProperties = ({ filter }: { filter: Filters }) => {
       (!filter.bedrooms ||
         (Number(filter.bedrooms) <= 3
           ? Number(property.bedrooms) === Number(filter.bedrooms)
-          : Number(property.bedrooms) >= Number(filter.bedrooms)))
-    ) &&
-    (!filter.priceRange || (filter.priceRange.includes("-") ? property.price >= Number(filter.priceRange.split("-")[0]) && property.price <= Number(filter.priceRange.split("-")[1]) : property.price > Number(filter.priceRange.slice(0,-1))))
+          : Number(property.bedrooms) >= Number(filter.bedrooms))) &&
+      (!filter.priceRange ||
+        (filter.priceRange.includes("-")
+          ? property.price >= Number(filter.priceRange.split("-")[0]) &&
+            property.price <= Number(filter.priceRange.split("-")[1])
+          : property.price > Number(filter.priceRange.slice(0, -1))))
+    );
   });
 
   return (

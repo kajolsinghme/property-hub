@@ -1,5 +1,5 @@
-
 import Image from "next/image";
+import Link from "next/link";
 
 type Property = {
   id: string;
@@ -16,7 +16,7 @@ type Property = {
 
 const PropertyCard = ({ property }: { property: Property }) => {
   return (
-    <div className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+    <Link href={`/properties/${property.id}`}><div className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
       <div className="relative h-52 w-full overflow-hidden">
         <Image
           src={property.image}
@@ -46,7 +46,7 @@ const PropertyCard = ({ property }: { property: Property }) => {
           <span>{property.area.toLocaleString("en-IN")} sq.ft.</span>
         </div>
       </div>
-    </div>
+    </div></Link>
   );
 };
 
